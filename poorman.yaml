@@ -1,0 +1,15 @@
+toolchain: node
+test: npm test
+lint: npm run lint
+typecheck: npm run typecheck
+build: npm run build
+timeout_seconds: 900
+max_patch_lines: 5000
+max_files_changed: 120
+protected:
+  - AGENTS.md
+  - poorman.yaml
+  - PMC_TASK.md
+verification_ignore:
+  - node_modules/
+  - .next/
