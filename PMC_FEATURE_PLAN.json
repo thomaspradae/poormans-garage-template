@@ -1,0 +1,56 @@
+{
+  "tasks": [
+    {
+      "id": "config-core",
+      "request": "Implement only the reusable client configuration foundation. Create Zod schemas, normalization, safe JSON loading, derived phone and WhatsApp links, branding CSS-variable values, and SEO normalization under src/lib/config. Add focused Vitest tests for valid data, useful invalid-data errors, defaults, and missing optional fields. Do not build page components or fixtures yet. Run typecheck, lint, tests, and build.",
+      "acceptance": [
+        "Business-specific data is parsed and normalized centrally",
+        "Derived WhatsApp and telephone links are tested",
+        "Invalid and minimal configurations are tested",
+        "npm run typecheck, npm run lint, npm test, and npm run build pass"
+      ],
+      "depends_on": [],
+      "candidate_order": ["groq-oss120-ofi1-node", "mistral-medium35-ofi1-node"],
+      "task_type": "ARCHITECTURAL"
+    },
+    {
+      "id": "automotive-renderer",
+      "request": "Using the accepted normalized config API, implement the automotive template and its dumb components: header, hero, services, about, trust metrics, gallery, location, final CTA, footer, and persistent mobile WhatsApp action. Make optional sections disappear cleanly. Use restrained mobile-first styling: typography and whitespace, modest radii, rare shadows, no gradients or SaaS card-grid aesthetic. Do not add fixtures or rewrite config parsing. Add component tests and run all verification commands.",
+      "acceptance": [
+        "All requested automotive sections render normalized data",
+        "Optional sections disappear without empty layout",
+        "Mobile WhatsApp and phone actions are accessible",
+        "npm run typecheck, npm run lint, npm test, and npm run build pass"
+      ],
+      "depends_on": ["config-core"],
+      "candidate_order": ["groq-oss120-ofi1-node", "mistral-medium35-ofi1-node"],
+      "task_type": "UI"
+    },
+    {
+      "id": "fixtures-assets",
+      "request": "Using the accepted normalized config API, add three materially different demo configurations at demo/garage-red.json, demo/garage-blue.json, and demo/garage-minimal.json plus honest local placeholder assets. Test that each fixture validates and that the minimal fixture omits optional logo, rating, warranty, gallery, and about data safely. Do not modify the automotive visual components. Run all verification commands.",
+      "acceptance": [
+        "Three materially different fixture JSON files validate",
+        "Minimal fixture proves optional-data resilience",
+        "Local demo assets are clearly placeholders rather than claimed client evidence",
+        "npm run typecheck, npm run lint, npm test, and npm run build pass"
+      ],
+      "depends_on": ["config-core"],
+      "candidate_order": ["mistral-medium35-ofi1-node", "groq-oss120-ofi1-node"],
+      "task_type": "TEST"
+    },
+    {
+      "id": "integration",
+      "request": "Integrate the accepted config core, automotive renderer, and demo fixtures into the Next.js app. Support selecting a client JSON with an equivalent of npm run dev -- --client <path>, provide a safe default demo, generate page metadata and branding from normalized config, and document the no-code customization workflow. Resolve integration issues without weakening tests or policy. Run the complete typecheck, lint, test, and production-build suite.",
+      "acceptance": [
+        "Changing only client JSON and assets personalizes the complete site",
+        "Client selection, metadata, branding, WhatsApp, phone, and images are integrated",
+        "README documents the demo workflow",
+        "All verification commands pass"
+      ],
+      "depends_on": ["automotive-renderer", "fixtures-assets"],
+      "candidate_order": ["groq-oss120-ofi1-node", "mistral-medium35-ofi1-node"],
+      "task_type": "INTEGRATION"
+    }
+  ]
+}
